@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.idea/
+.ruff_cache/
+logs/trace_cli.jsonl

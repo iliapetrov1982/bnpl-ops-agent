@@ -1,17 +1,13 @@
 [project]
 name = "bnpl-ops-agent"
 version = "0.1.0"
-description = "Add your description here"
+description = "Tool-calling ops agent for a BNPL service: guardrails, human-in-the-loop refunds, retries with idempotency keys, eval harness"
 readme = "README.md"
 authors = [
     { name = "iliapetrov" }
 ]
 requires-python = ">=3.13"
-dependencies = []
-
-[project.scripts]
-bnpl-ops-agent = "bnpl_ops_agent:main"
-
-[build-system]
-requires = ["uv_build>=0.12.18,<0.13.0"]
-build-backend = "uv_build"
+dependencies = [
+    "openai>=1.0,<3",
+    "requests>=2.31",
+]
