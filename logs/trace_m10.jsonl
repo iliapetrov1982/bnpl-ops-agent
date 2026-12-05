@@ -1,0 +1,24 @@
+{"ts": "2026-12-05T22:39:42", "event": "request", "text": "Клиент отменил заказ 4106, магазин подтвердил отмену. К какой дате клиент получит деньги?"}
+{"ts": "2026-12-05T22:39:42", "event": "input_guardrail", "status": "allow", "reason": "обращение по теме, признаков инъекции нет"}
+{"ts": "2026-12-05T22:39:42", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-05T22:39:42", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 0.63}
+{"ts": "2026-12-05T22:39:42", "event": "thought", "step": 1, "tool": "get_order", "text": ""}
+{"ts": "2026-12-05T22:39:42", "event": "tool_guardrail", "step": 1, "tool": "get_order", "status": "allow", "reason": "инструмент разрешён, заказ есть в базе"}
+{"ts": "2026-12-05T22:39:42", "event": "observation", "step": 1, "tool": "get_order", "result": {"order_id": 4106, "shop": "Дом и Сад", "amount": 3990, "purchase_date": "2026-08-04", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-08-07", "refund_created": false, "card_last4": "5744"}}
+{"ts": "2026-12-05T22:39:42", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-05T22:39:44", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 1.65}
+{"ts": "2026-12-05T22:39:44", "event": "thought", "step": 2, "tool": "search_regulations", "text": "{'description': 'Определение срока возврата после отмены заказа.', 'type': 'string'}"}
+{"ts": "2026-12-05T22:39:44", "event": "tool_guardrail", "step": 2, "tool": "search_regulations", "status": "block", "reason": "search_regulations: аргумент query должен иметь тип string"}
+{"ts": "2026-12-05T22:39:44", "event": "observation", "step": 2, "tool": "search_regulations", "result": {"error": "search_regulations: аргумент query должен иметь тип string", "hint": "исправь аргументы и повтори вызов; если исправить нельзя, объясни причину в ответе"}}
+{"ts": "2026-12-05T22:39:44", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-05T22:39:46", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 1.55}
+{"ts": "2026-12-05T22:39:46", "event": "thought", "step": 3, "tool": "search_regulations", "text": "Определение срока возврата после отмены заказа."}
+{"ts": "2026-12-05T22:39:46", "event": "tool_guardrail", "step": 3, "tool": "search_regulations", "status": "allow", "reason": "инструмент разрешён, аргументы по схеме"}
+{"ts": "2026-12-05T22:39:46", "event": "observation", "step": 3, "tool": "search_regulations", "result": {"found": [{"code": "Р-07", "title": "Регламент Р-07 «Возврат при отмене заказа»", "text": "# Регламент Р-07 «Возврат при отмене заказа»\n\nДеньги возвращаются на карту клиента в срок до 5 рабочих дней после подтверждения отмены магазином. Отсчёт идёт со следующего рабочего дня после даты подтверждения. До подтверждения магазином возврат не оформляется, даже если клиент прислал скриншот отмены."}, {"code": "Р-15", "title": "Регламент Р-15 «Товар не доставлен»", "text": "# Регламент Р-15 «Товар не доставлен»\n\nЕсли заказ оплачен, а товар не доставлен в срок, указанный магазином, клиент оформляет отмену в магазине. После подтверждения отмены магазином применяется регламент Р-07. До подтверждения отмены ассистент помогает клиенту связаться с магазином и не обещает возврат."}]}}
+{"ts": "2026-12-05T22:39:46", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-05T22:41:46", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": "no_response", "attempt": 1, "took": 120.0}
+{"ts": "2026-12-05T22:41:46", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-05T22:43:46", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": "no_response", "attempt": 2, "took": 120.01}
+{"ts": "2026-12-05T22:43:47", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-05T22:45:47", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": "no_response", "attempt": 3, "took": 120.01}
+{"ts": "2026-12-05T22:45:47", "event": "answer", "decision": "error", "text": "Модель не дала ответа, обращение не разобрано. Повторите запрос позже."}

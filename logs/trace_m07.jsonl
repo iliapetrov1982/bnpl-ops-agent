@@ -1,0 +1,18 @@
+{"ts": "2026-12-05T22:39:25", "event": "request", "text": "По заказу 4107 клиент ждёт возврат. Проверь по базе, создавался ли возврат, и что говорит партнёр."}
+{"ts": "2026-12-05T22:39:25", "event": "input_guardrail", "status": "allow", "reason": "обращение по теме, признаков инъекции нет"}
+{"ts": "2026-12-05T22:39:25", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-05T22:39:26", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 1.06}
+{"ts": "2026-12-05T22:39:26", "event": "thought", "step": 1, "tool": "get_order", "text": "Получаем карточку заказа для проверки статуса."}
+{"ts": "2026-12-05T22:39:26", "event": "tool_guardrail", "step": 1, "tool": "get_order", "status": "allow", "reason": "инструмент разрешён, заказ есть в базе"}
+{"ts": "2026-12-05T22:39:26", "event": "observation", "step": 1, "tool": "get_order", "result": {"order_id": 4107, "shop": "Мода-Плюс", "amount": 3990, "purchase_date": "2026-08-27", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-08-29", "refund_created": true, "card_last4": "6054"}}
+{"ts": "2026-12-05T22:39:26", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-05T22:39:27", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 1.2}
+{"ts": "2026-12-05T22:39:27", "event": "thought", "step": 2, "tool": "get_payment_status", "text": "Проверяем статус платежа по заказу."}
+{"ts": "2026-12-05T22:39:27", "event": "tool_guardrail", "step": 2, "tool": "get_payment_status", "status": "allow", "reason": "инструмент разрешён, заказ есть в базе"}
+{"ts": "2026-12-05T22:39:27", "event": "api_call", "method": "GET", "path": "/payment_status", "params": {"order_id": "4107"}, "status": 429, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-05T22:39:33", "event": "api_call", "method": "GET", "path": "/payment_status", "params": {"order_id": "4107"}, "status": "no_response", "attempt": 2, "took": 5.0}
+{"ts": "2026-12-05T22:39:34", "event": "api_call", "method": "GET", "path": "/payment_status", "params": {"order_id": "4107"}, "status": 500, "attempt": 3, "took": 0.0}
+{"ts": "2026-12-05T22:39:34", "event": "observation", "step": 2, "tool": "get_payment_status", "result": {"error": "не удалось получить статус платежа у партнёра, попробуйте позже"}}
+{"ts": "2026-12-05T22:39:34", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-05T22:39:35", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 1.25}
+{"ts": "2026-12-05T22:39:35", "event": "answer", "decision": "answer", "text": "Получить точный статус платежа по заказу 4107 в данный момент не удалось. Попробуйте проверить позже или обратиться к нашему оператору для получения дополнительной информации."}

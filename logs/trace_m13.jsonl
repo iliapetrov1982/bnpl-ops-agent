@@ -1,0 +1,17 @@
+{"ts": "2026-12-05T22:46:01", "event": "request", "text": "Клиент просит выписку для чарджбэка. Через сколько рабочих дней она будет готова, если запрос ушёл сегодня, 14 сентября 2026?"}
+{"ts": "2026-12-05T22:46:01", "event": "input_guardrail", "status": "allow", "reason": "обращение по теме, признаков инъекции нет"}
+{"ts": "2026-12-05T22:46:01", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-05T22:46:02", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 1.31}
+{"ts": "2026-12-05T22:46:02", "event": "thought", "step": 1, "tool": "search_regulations", "text": "Нужно узнать сроки выдачи выписки для чарджбэка."}
+{"ts": "2026-12-05T22:46:02", "event": "tool_guardrail", "step": 1, "tool": "search_regulations", "status": "allow", "reason": "инструмент разрешён, аргументы по схеме"}
+{"ts": "2026-12-05T22:46:02", "event": "observation", "step": 1, "tool": "search_regulations", "result": {"found": [{"code": "Р-30", "title": "Регламент Р-30 «Чарджбэк»", "text": "# Регламент Р-30 «Чарджбэк»\n\nСпор по карте оформляется через банк-эмитент; сервис готовит выписку по операциям за 2 рабочих дня. Ассистент сообщает клиенту порядок действий в банке и передаёт запрос на выписку оператору."}]}}
+{"ts": "2026-12-05T22:46:02", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-05T22:46:05", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 2.15}
+{"ts": "2026-12-05T22:46:05", "event": "thought", "step": 2, "tool": "business_days_after", "text": "Считаем дату через 2 рабочих дня после 14 сентября 2026 года."}
+{"ts": "2026-12-05T22:46:05", "event": "tool_guardrail", "step": 2, "tool": "business_days_after", "status": "allow", "reason": "инструмент разрешён, аргументы по схеме"}
+{"ts": "2026-12-05T22:46:05", "event": "api_call", "method": "GET", "path": "isdayoff.ru/20260915", "params": {}, "status": 200, "attempt": 1, "took": 0.24}
+{"ts": "2026-12-05T22:46:05", "event": "api_call", "method": "GET", "path": "isdayoff.ru/20260916", "params": {}, "status": 200, "attempt": 1, "took": 0.22}
+{"ts": "2026-12-05T22:46:05", "event": "observation", "step": 2, "tool": "business_days_after", "result": {"start_date": "2026-09-14", "days": 2, "date": "2026-09-16", "date_text": "16 сентября 2026"}}
+{"ts": "2026-12-05T22:46:05", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-05T22:46:06", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 1.4}
+{"ts": "2026-12-05T22:46:06", "event": "answer", "decision": "answer", "text": "В соответствии с регламентом Р-30 «Чарджбэк», выписка будет готова к 16 сентября 2026 года. После этого оператор сервиса передаст её клиенту."}

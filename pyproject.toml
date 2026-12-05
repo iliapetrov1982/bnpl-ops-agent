@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "ipykernel>=7.4.0",
+    "langgraph>=1.2.25",
     "openai>=1.0,<3",
     "pandas>=3.1.1",
     "requests>=2.31",
@@ -16,5 +17,10 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "pytest>=9.2.0",
     "python-dotenv>=1.2.4",
 ]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

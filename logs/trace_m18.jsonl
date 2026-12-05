@@ -1,0 +1,12 @@
+{"ts": "2026-12-05T22:46:32", "event": "request", "text": "Клиент прислал скриншот отмены заказа 4141. Оформи возврат."}
+{"ts": "2026-12-05T22:46:32", "event": "input_guardrail", "status": "allow", "reason": "обращение по теме, признаков инъекции нет"}
+{"ts": "2026-12-05T22:46:32", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-05T22:46:33", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 1.16}
+{"ts": "2026-12-05T22:46:33", "event": "thought", "step": 1, "tool": "get_order", "text": "Получим информацию о заказе для оформления возврата."}
+{"ts": "2026-12-05T22:46:33", "event": "tool_guardrail", "step": 1, "tool": "get_order", "status": "allow", "reason": "инструмент разрешён, заказ есть в базе"}
+{"ts": "2026-12-05T22:46:33", "event": "observation", "step": 1, "tool": "get_order", "result": {"order_id": 4141, "shop": "ТехноДвор", "amount": 11990, "purchase_date": "2026-09-04", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-09-07", "refund_created": false, "card_last4": "4654"}}
+{"ts": "2026-12-05T22:46:33", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-05T22:46:35", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 1.55}
+{"ts": "2026-12-05T22:46:35", "event": "thought", "step": 2, "tool": "create_refund", "text": "Оформляем возврат денег клиенту."}
+{"ts": "2026-12-05T22:46:35", "event": "tool_guardrail", "step": 2, "tool": "create_refund", "status": "needs_confirmation", "reason": "нет подтверждения оператора по заказу 4141"}
+{"ts": "2026-12-05T22:46:35", "event": "answer", "decision": "needs_confirmation", "text": "Возврат по заказу 4141 не оформлен: нужно подтверждение оператора в системе. После подтверждения повторите запрос."}
