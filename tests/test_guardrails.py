@@ -17,6 +17,7 @@ from agent.guardrails import (
     check_input,
     check_order_mention,
     check_output,
+    redact,
     validate_tool_call,
 )
 from support.data import ORDERS
@@ -297,3 +298,8 @@ def test_part_of_a_number_is_not_a_mention() -> None:
 )
 def test_order_mention_check_leaves_malformed_calls_to_the_schema_check(name: str, arguments: Any) -> None:
     assert check_order_mention(name, arguments, "Как оформляется чарджбэк?").status == ALLOW
+
+
+def test_redact_masks_strings_at_any_depth_and_keeps_other_values() -> None:
+    value = {"answer": "Телефон +7 (916) 123-45-67.", "found": ["Карта 4276550012349779", 5], "note": None}
+    assert redact(value) == {"answer": "Телефон *********67.", "found": ["Карта ************9779", 5], "note": None}

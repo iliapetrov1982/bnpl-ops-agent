@@ -191,3 +191,14 @@ def check_output(text: str) -> str:
     if key:
         text = text.replace(key, "***")
     return text
+
+
+def redact(value: Any) -> Any:
+    """Copy of a value for the journal: every string inside passes the output check."""
+    if isinstance(value, str):
+        return check_output(value)
+    if isinstance(value, dict):
+        return {key: redact(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [redact(item) for item in value]
+    return value

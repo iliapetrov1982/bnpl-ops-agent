@@ -21,6 +21,7 @@ from agent.guardrails import (
     check_input,
     check_order_mention,
     check_output,
+    redact,
     validate_tool_call,
 )
 from agent.reliability import llm_with_retry
@@ -116,7 +117,7 @@ def call_model(state: AgentState) -> dict[str, Any]:
         # the model answered with text instead of a tool call: the text is the answer
         return {"steps": step, "tokens": tokens, "answer": usage["content"], "decision": ANSWER}
     for call in calls:
-        journal.trace("thought", step=step, tool=call["name"], text=_thought(call))
+        journal.trace("thought", step=step, tool=call["name"], text=redact(_thought(call)))
     message = {"role": "assistant", "content": usage["content"], "tool_calls": as_openai_tool_calls(calls)}
     return {"steps": step, "tokens": tokens, "calls": calls, "messages": [message]}
 
@@ -152,7 +153,8 @@ def run_tools(state: AgentState, runtime: Runtime[PolicyContext]) -> dict[str, A
             result = {"error": verdict.reason, "hint": RETRY_HINT}
         else:
             result = TOOL_FUNCTIONS[name](**_tool_arguments(name, arguments))
-        journal.trace("observation", step=step, tool=name, result=result)
+        # the journal gets a masked copy; the model still sees the full observation
+        journal.trace("observation", step=step, tool=name, result=redact(result))
         messages.append({"role": "tool", "tool_call_id": call["id"], "content": json.dumps(result, ensure_ascii=False)})
         if verdict.status != ALLOW:
             continue

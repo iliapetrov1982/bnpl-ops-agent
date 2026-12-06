@@ -78,7 +78,9 @@ A run ends with one of five decisions: `answer`, `needs_confirmation`, `blocked`
    not yet refunded, that the amount equals the order amount, and that the operator has
    confirmed it.
 3. **Output check, before the answer leaves.** Full card and phone numbers are masked,
-   the gateway key is removed.
+   the gateway key is removed. The same mask is applied to everything the agent writes
+   to the journal: the request text, the model's notes and tool observations. The model
+   itself still sees the full observation.
 
 ### Human in the loop
 
@@ -259,6 +261,6 @@ evals/
 support/           model client, journal, data access, tool schemas
 data/              regulations, orders, evaluation requests, mock gateway
 logs/              results of the evaluation run
-tests/             170 unit tests
+tests/             174 unit tests
 run.py             one request from the command line
 ```

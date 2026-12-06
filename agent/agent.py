@@ -2,7 +2,7 @@
 from typing import Any
 
 from agent.graph import AGENT_GRAPH, MAX_STEPS, AgentState
-from agent.guardrails import PolicyContext
+from agent.guardrails import PolicyContext, redact
 from support import journal
 
 RESULT_FIELDS = ("answer", "decision", "steps", "tool_calls", "tools_used", "tokens")
@@ -25,7 +25,7 @@ def run_agent(text: str, context: PolicyContext, request_id: str) -> dict[str, A
     }
     journal.start_trace(request_id)
     try:
-        journal.trace("request", text=text)
+        journal.trace("request", text=redact(text))
         state = AGENT_GRAPH.invoke(start, context=context, config={"recursion_limit": RECURSION_LIMIT})
     finally:
         journal.stop_trace()

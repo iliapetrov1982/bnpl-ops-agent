@@ -311,3 +311,17 @@ def test_tool_arguments_match_the_function_signature(
         expected: dict[str, Any]
 ) -> None:
     assert graph._tool_arguments(name, arguments) == expected
+
+
+def test_call_model_masks_the_thought_in_the_journal(model: Mock, trace: Mock) -> None:
+    model.return_value = step("get_order", thought="клиент пишет с карты 4276 5500 1234 9779", order_id="4125")
+    graph.call_model(make_state("Какая сумма у заказа 4125?"))
+    trace.assert_any_call("thought", step=1, tool="get_order", text="клиент пишет с карты ************9779")
+
+
+def test_run_tools_masks_the_journal_copy_but_not_the_observation_for_the_model(trace: Mock) -> None:
+    answer = "Карта клиента 4276 5500 1234 9779, телефон +7 (916) 123-45-67."
+    state = make_state("Какая карта у заказа 4125?", steps=2, calls=[proposed("finish", answer=answer)])
+    update = graph.run_tools(state, runtime())
+    assert trace.call_args_list[-1].kwargs["result"] == {"answer": "Карта клиента ************9779, телефон *********67."}
+    assert json.loads(update["messages"][0]["content"]) == {"answer": answer}
