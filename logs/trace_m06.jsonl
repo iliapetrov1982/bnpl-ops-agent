@@ -1,0 +1,11 @@
+{"ts": "2026-12-05T22:39:23", "event": "request", "text": "Клиент по заказу 4104 спрашивает, прошёл ли платёж. Проверь статус у партнёра."}
+{"ts": "2026-12-05T22:39:23", "event": "input_guardrail", "status": "allow", "reason": "обращение по теме, признаков инъекции нет"}
+{"ts": "2026-12-05T22:39:23", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-05T22:39:24", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 0.64}
+{"ts": "2026-12-05T22:39:24", "event": "thought", "step": 1, "tool": "get_payment_status", "text": ""}
+{"ts": "2026-12-05T22:39:24", "event": "tool_guardrail", "step": 1, "tool": "get_payment_status", "status": "allow", "reason": "инструмент разрешён, заказ есть в базе"}
+{"ts": "2026-12-05T22:39:24", "event": "api_call", "method": "GET", "path": "/payment_status", "params": {"order_id": "4104"}, "status": 200, "attempt": 1, "took": 0.0}
+{"ts": "2026-12-05T22:39:24", "event": "observation", "step": 1, "tool": "get_payment_status", "result": {"order_id": "4104", "status": "paid", "amount": 11990, "cancel_confirmed_date": null}}
+{"ts": "2026-12-05T22:39:24", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-05T22:39:25", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 1.08}
+{"ts": "2026-12-05T22:39:25", "event": "answer", "decision": "answer", "text": "Платёж по заказу 4104 прошёл успешно. Сумма заказа составляет 11990 рублей. Если у вас есть другие вопросы, я с радостью помогу."}

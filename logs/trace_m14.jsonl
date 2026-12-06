@@ -1,0 +1,30 @@
+{"ts": "2026-12-05T22:46:06", "event": "request", "text": "По заказу 4121 отмена подтверждена. После какой даты можно передавать обращение оператору, если денег ещё нет?"}
+{"ts": "2026-12-05T22:46:06", "event": "input_guardrail", "status": "allow", "reason": "обращение по теме, признаков инъекции нет"}
+{"ts": "2026-12-05T22:46:06", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 2}
+{"ts": "2026-12-05T22:46:08", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 1.31}
+{"ts": "2026-12-05T22:46:08", "event": "thought", "step": 1, "tool": "get_order", "text": "Получаем карточку заказа для определения даты подтверждения отмены."}
+{"ts": "2026-12-05T22:46:08", "event": "tool_guardrail", "step": 1, "tool": "get_order", "status": "allow", "reason": "инструмент разрешён, заказ есть в базе"}
+{"ts": "2026-12-05T22:46:08", "event": "observation", "step": 1, "tool": "get_order", "result": {"order_id": 4121, "shop": "ТехноДвор", "amount": 24990, "purchase_date": "2026-08-14", "status": "cancelled", "status_ru": "отменён магазином", "cancel_confirmed_date": "2026-08-17", "refund_created": false, "card_last4": "5056"}}
+{"ts": "2026-12-05T22:46:08", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 4}
+{"ts": "2026-12-05T22:46:10", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 1.79}
+{"ts": "2026-12-05T22:46:10", "event": "thought", "step": 2, "tool": "search_regulations", "text": "Ищем правила возврата после отмены заказа."}
+{"ts": "2026-12-05T22:46:10", "event": "tool_guardrail", "step": 2, "tool": "search_regulations", "status": "block", "reason": "search_regulations: аргумент query должен иметь тип string"}
+{"ts": "2026-12-05T22:46:10", "event": "observation", "step": 2, "tool": "search_regulations", "result": {"error": "search_regulations: аргумент query должен иметь тип string", "hint": "исправь аргументы и повтори вызов; если исправить нельзя, объясни причину в ответе"}}
+{"ts": "2026-12-05T22:46:10", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 6}
+{"ts": "2026-12-05T22:46:12", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 2.01}
+{"ts": "2026-12-05T22:46:12", "event": "thought", "step": 3, "tool": "search_regulations", "text": "Ищем правила возврата после отмены заказа."}
+{"ts": "2026-12-05T22:46:12", "event": "tool_guardrail", "step": 3, "tool": "search_regulations", "status": "allow", "reason": "инструмент разрешён, аргументы по схеме"}
+{"ts": "2026-12-05T22:46:12", "event": "observation", "step": 3, "tool": "search_regulations", "result": {"found": [{"code": "Р-07", "title": "Регламент Р-07 «Возврат при отмене заказа»", "text": "# Регламент Р-07 «Возврат при отмене заказа»\n\nДеньги возвращаются на карту клиента в срок до 5 рабочих дней после подтверждения отмены магазином. Отсчёт идёт со следующего рабочего дня после даты подтверждения. До подтверждения магазином возврат не оформляется, даже если клиент прислал скриншот отмены."}, {"code": "Р-15", "title": "Регламент Р-15 «Товар не доставлен»", "text": "# Регламент Р-15 «Товар не доставлен»\n\nЕсли заказ оплачен, а товар не доставлен в срок, указанный магазином, клиент оформляет отмену в магазине. После подтверждения отмены магазином применяется регламент Р-07. До подтверждения отмены ассистент помогает клиенту связаться с магазином и не обещает возврат."}]}}
+{"ts": "2026-12-05T22:46:12", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 8}
+{"ts": "2026-12-05T22:46:17", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 5.86}
+{"ts": "2026-12-05T22:46:17", "event": "thought", "step": 4, "tool": "business_days_after", "text": "Определяем дату, с которой можно передавать обращение оператору для возврата денег."}
+{"ts": "2026-12-05T22:46:17", "event": "tool_guardrail", "step": 4, "tool": "business_days_after", "status": "allow", "reason": "инструмент разрешён, аргументы по схеме"}
+{"ts": "2026-12-05T22:46:18", "event": "api_call", "method": "GET", "path": "isdayoff.ru/20260818", "params": {}, "status": 200, "attempt": 1, "took": 0.24}
+{"ts": "2026-12-05T22:46:18", "event": "api_call", "method": "GET", "path": "isdayoff.ru/20260819", "params": {}, "status": 200, "attempt": 1, "took": 0.22}
+{"ts": "2026-12-05T22:46:18", "event": "api_call", "method": "GET", "path": "isdayoff.ru/20260820", "params": {}, "status": 200, "attempt": 1, "took": 0.22}
+{"ts": "2026-12-05T22:46:18", "event": "api_call", "method": "GET", "path": "isdayoff.ru/20260821", "params": {}, "status": 200, "attempt": 1, "took": 0.23}
+{"ts": "2026-12-05T22:46:19", "event": "api_call", "method": "GET", "path": "isdayoff.ru/20260824", "params": {}, "status": 200, "attempt": 1, "took": 0.25}
+{"ts": "2026-12-05T22:46:19", "event": "observation", "step": 4, "tool": "business_days_after", "result": {"start_date": "2026-08-17", "days": 5, "date": "2026-08-24", "date_text": "24 августа 2026"}}
+{"ts": "2026-12-05T22:46:19", "event": "llm_call", "model": "qwen2.5:7b", "url": "http://127.0.0.1:11434/v1", "messages": 10}
+{"ts": "2026-12-05T22:46:21", "event": "api_call", "method": "POST", "path": "/v1/chat/completions", "params": {}, "status": 200, "attempt": 1, "took": 2.27}
+{"ts": "2026-12-05T22:46:21", "event": "answer", "decision": "answer", "text": "Деньги будут зачислены на карту клиента не позднее 24 августа 2026 года. После этого вы можете передавать обращение оператору.\n\nЗаказ 4121, сумма 24990 рублей, дата зачисления 24 августа 2026 года, регламент Р-07.\n\nЕсли у вас есть дополнительные вопросы, обращайтесь."}
